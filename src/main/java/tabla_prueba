@@ -1,0 +1,320 @@
+--
+-- PostgreSQL database dump
+--
+
+\restrict 1eg5qba1jyLLWP2DvAwTpBYdhZ1LScQmW0SJdbcMAgiDOb9JHftQlj1du7zPEUB
+
+-- Dumped from database version 15.17
+-- Dumped by pg_dump version 15.17
+
+-- Started on 2026-04-02 22:34:21
+
+SET statement_timeout = 0;
+SET lock_timeout = 0;
+SET idle_in_transaction_session_timeout = 0;
+SET client_encoding = 'UTF8';
+SET standard_conforming_strings = on;
+SELECT pg_catalog.set_config('search_path', '', false);
+SET check_function_bodies = false;
+SET xmloption = content;
+SET client_min_messages = warning;
+SET row_security = off;
+
+--
+-- TOC entry 2 (class 3079 OID 16384)
+-- Name: adminpack; Type: EXTENSION; Schema: -; Owner: -
+--
+
+CREATE EXTENSION IF NOT EXISTS adminpack WITH SCHEMA pg_catalog;
+
+
+--
+-- TOC entry 3339 (class 0 OID 0)
+-- Dependencies: 2
+-- Name: EXTENSION adminpack; Type: COMMENT; Schema: -; Owner: -
+--
+
+COMMENT ON EXTENSION adminpack IS 'administrative functions for PostgreSQL';
+
+
+SET default_tablespace = '';
+
+SET default_table_access_method = heap;
+
+--
+-- TOC entry 216 (class 1259 OID 16411)
+-- Name: domicilio; Type: TABLE; Schema: public; Owner: -
+--
+
+CREATE TABLE public.domicilio (
+    id integer NOT NULL,
+    numero_exterior integer,
+    numero_interior integer,
+    colonia character varying(255),
+    codigo_postal integer,
+    ciudad character varying(255)
+);
+
+
+--
+-- TOC entry 215 (class 1259 OID 16410)
+-- Name: domicilio_id_seq; Type: SEQUENCE; Schema: public; Owner: -
+--
+
+CREATE SEQUENCE public.domicilio_id_seq
+    AS integer
+    START WITH 1
+    INCREMENT BY 1
+    NO MINVALUE
+    NO MAXVALUE
+    CACHE 1;
+
+
+--
+-- TOC entry 3340 (class 0 OID 0)
+-- Dependencies: 215
+-- Name: domicilio_id_seq; Type: SEQUENCE OWNED BY; Schema: public; Owner: -
+--
+
+ALTER SEQUENCE public.domicilio_id_seq OWNED BY public.domicilio.id;
+
+
+--
+-- TOC entry 218 (class 1259 OID 16420)
+-- Name: persona; Type: TABLE; Schema: public; Owner: -
+--
+
+CREATE TABLE public.persona (
+    id bigint NOT NULL,
+    nombre character varying(100) NOT NULL,
+    apellido_paterno character varying(100) NOT NULL,
+    apellido_materno character varying(100),
+    nombre_de_usuario character varying(50) NOT NULL,
+    contrasenia character varying(255) NOT NULL,
+    fecha_nacimiento date,
+    domicilio bigint
+);
+
+
+--
+-- TOC entry 217 (class 1259 OID 16419)
+-- Name: persona_id_seq; Type: SEQUENCE; Schema: public; Owner: -
+--
+
+CREATE SEQUENCE public.persona_id_seq
+    START WITH 1
+    INCREMENT BY 1
+    NO MINVALUE
+    NO MAXVALUE
+    CACHE 1;
+
+
+--
+-- TOC entry 3341 (class 0 OID 0)
+-- Dependencies: 217
+-- Name: persona_id_seq; Type: SEQUENCE OWNED BY; Schema: public; Owner: -
+--
+
+ALTER SEQUENCE public.persona_id_seq OWNED BY public.persona.id;
+
+
+--
+-- TOC entry 3179 (class 2604 OID 16414)
+-- Name: domicilio id; Type: DEFAULT; Schema: public; Owner: -
+--
+
+ALTER TABLE ONLY public.domicilio ALTER COLUMN id SET DEFAULT nextval('public.domicilio_id_seq'::regclass);
+
+
+--
+-- TOC entry 3180 (class 2604 OID 16423)
+-- Name: persona id; Type: DEFAULT; Schema: public; Owner: -
+--
+
+ALTER TABLE ONLY public.persona ALTER COLUMN id SET DEFAULT nextval('public.persona_id_seq'::regclass);
+
+
+--
+-- TOC entry 3331 (class 0 OID 16411)
+-- Dependencies: 216
+-- Data for Name: domicilio; Type: TABLE DATA; Schema: public; Owner: -
+--
+
+COPY public.domicilio (id, numero_exterior, numero_interior, colonia, codigo_postal, ciudad) FROM stdin;
+1	123	4	Reforma	68000	Oaxaca de Juárez
+2	410	33	Colonia 1	68001	Huajuapan de León
+3	943	25	Colonia 2	68002	Oaxaca de Juárez
+4	413	3	Colonia 3	68003	Huajuapan de León
+5	100	85	Colonia 4	68004	Oaxaca de Juárez
+6	913	25	Colonia 5	68005	Huajuapan de León
+7	441	22	Colonia 6	68006	Oaxaca de Juárez
+8	690	85	Colonia 7	68007	Huajuapan de León
+9	26	37	Colonia 8	68008	Oaxaca de Juárez
+10	486	33	Colonia 9	68009	Huajuapan de León
+11	618	73	Colonia 10	68010	Oaxaca de Juárez
+12	250	82	Colonia 11	68011	Huajuapan de León
+13	904	62	Colonia 12	68012	Oaxaca de Juárez
+14	74	72	Colonia 13	68013	Huajuapan de León
+15	464	70	Colonia 14	68014	Oaxaca de Juárez
+16	704	19	Colonia 15	68015	Huajuapan de León
+17	604	100	Colonia 16	68016	Oaxaca de Juárez
+18	282	59	Colonia 17	68017	Huajuapan de León
+19	379	71	Colonia 18	68018	Oaxaca de Juárez
+20	167	42	Colonia 19	68019	Huajuapan de León
+21	892	6	Colonia 20	68020	Oaxaca de Juárez
+22	164	50	Colonia 21	68021	Huajuapan de León
+23	390	51	Colonia 22	68022	Oaxaca de Juárez
+24	383	60	Colonia 23	68023	Huajuapan de León
+25	506	39	Colonia 24	68024	Oaxaca de Juárez
+26	8	18	Colonia 25	68025	Huajuapan de León
+27	344	25	Colonia 26	68026	Oaxaca de Juárez
+28	631	29	Colonia 27	68027	Huajuapan de León
+29	715	60	Colonia 28	68028	Oaxaca de Juárez
+30	955	99	Colonia 29	68029	Huajuapan de León
+31	528	84	Colonia 30	68030	Oaxaca de Juárez
+32	579	58	Colonia 31	68031	Huajuapan de León
+33	294	15	Colonia 32	68032	Oaxaca de Juárez
+34	36	35	Colonia 33	68033	Huajuapan de León
+35	818	14	Colonia 34	68034	Oaxaca de Juárez
+36	348	78	Colonia 35	68035	Huajuapan de León
+37	190	23	Colonia 36	68036	Oaxaca de Juárez
+38	524	45	Colonia 37	68037	Huajuapan de León
+39	118	32	Colonia 38	68038	Oaxaca de Juárez
+40	967	43	Colonia 39	68039	Huajuapan de León
+41	12	63	Colonia 40	68040	Oaxaca de Juárez
+42	616	92	Colonia 41	68041	Huajuapan de León
+43	463	30	Colonia 42	68042	Oaxaca de Juárez
+44	35	49	Colonia 43	68043	Huajuapan de León
+45	257	88	Colonia 44	68044	Oaxaca de Juárez
+46	193	20	Colonia 45	68045	Huajuapan de León
+47	95	47	Colonia 46	68046	Oaxaca de Juárez
+48	711	40	Colonia 47	68047	Huajuapan de León
+49	186	38	Colonia 48	68048	Oaxaca de Juárez
+50	268	41	Colonia 49	68049	Huajuapan de León
+51	707	53	Colonia 50	68050	Oaxaca de Juárez
+\.
+
+
+--
+-- TOC entry 3333 (class 0 OID 16420)
+-- Dependencies: 218
+-- Data for Name: persona; Type: TABLE DATA; Schema: public; Owner: -
+--
+
+COPY public.persona (id, nombre, apellido_paterno, apellido_materno, nombre_de_usuario, contrasenia, fecha_nacimiento, domicilio) FROM stdin;
+1	Arturo	Vasquez	Aquino	arturo_dev	password123	2000-05-15	1
+2	Nombre1	ApellidoP1	ApellidoM1	user1_886	pass1	2006-04-02	2
+3	Nombre2	ApellidoP2	ApellidoM2	user2_521	pass2	1985-04-02	3
+4	Nombre3	ApellidoP3	ApellidoM3	user3_378	pass3	1986-04-02	4
+5	Nombre4	ApellidoP4	ApellidoM4	user4_300	pass4	2000-04-02	5
+6	Nombre5	ApellidoP5	ApellidoM5	user5_333	pass5	1981-04-02	6
+7	Nombre6	ApellidoP6	ApellidoM6	user6_519	pass6	2007-04-02	7
+8	Nombre7	ApellidoP7	ApellidoM7	user7_335	pass7	1969-04-02	8
+9	Nombre8	ApellidoP8	ApellidoM8	user8_97	pass8	1996-04-02	9
+10	Nombre9	ApellidoP9	ApellidoM9	user9_83	pass9	1969-04-02	10
+11	Nombre10	ApellidoP10	ApellidoM10	user10_526	pass10	1978-04-02	11
+12	Nombre11	ApellidoP11	ApellidoM11	user11_17	pass11	1985-04-02	12
+13	Nombre12	ApellidoP12	ApellidoM12	user12_167	pass12	1976-04-02	13
+14	Nombre13	ApellidoP13	ApellidoM13	user13_607	pass13	1978-04-02	14
+15	Nombre14	ApellidoP14	ApellidoM14	user14_955	pass14	1984-04-02	15
+16	Nombre15	ApellidoP15	ApellidoM15	user15_237	pass15	1993-04-02	16
+17	Nombre16	ApellidoP16	ApellidoM16	user16_475	pass16	2002-04-02	17
+18	Nombre17	ApellidoP17	ApellidoM17	user17_772	pass17	1987-04-02	18
+19	Nombre18	ApellidoP18	ApellidoM18	user18_282	pass18	1980-04-02	19
+20	Nombre19	ApellidoP19	ApellidoM19	user19_168	pass19	1994-04-02	20
+21	Nombre20	ApellidoP20	ApellidoM20	user20_816	pass20	1995-04-02	21
+22	Nombre21	ApellidoP21	ApellidoM21	user21_767	pass21	2005-04-02	22
+23	Nombre22	ApellidoP22	ApellidoM22	user22_961	pass22	1981-04-02	23
+24	Nombre23	ApellidoP23	ApellidoM23	user23_758	pass23	1996-04-02	24
+25	Nombre24	ApellidoP24	ApellidoM24	user24_199	pass24	2006-04-02	25
+26	Nombre25	ApellidoP25	ApellidoM25	user25_41	pass25	1998-04-02	26
+27	Nombre26	ApellidoP26	ApellidoM26	user26_882	pass26	1999-04-02	27
+28	Nombre27	ApellidoP27	ApellidoM27	user27_336	pass27	1990-04-02	28
+29	Nombre28	ApellidoP28	ApellidoM28	user28_154	pass28	1984-04-02	29
+30	Nombre29	ApellidoP29	ApellidoM29	user29_974	pass29	1975-04-02	30
+31	Nombre30	ApellidoP30	ApellidoM30	user30_440	pass30	1969-04-02	31
+32	Nombre31	ApellidoP31	ApellidoM31	user31_180	pass31	1986-04-02	32
+33	Nombre32	ApellidoP32	ApellidoM32	user32_554	pass32	2003-04-02	33
+34	Nombre33	ApellidoP33	ApellidoM33	user33_33	pass33	1979-04-02	34
+35	Nombre34	ApellidoP34	ApellidoM34	user34_844	pass34	2006-04-02	35
+36	Nombre35	ApellidoP35	ApellidoM35	user35_694	pass35	2005-04-02	36
+37	Nombre36	ApellidoP36	ApellidoM36	user36_107	pass36	1972-04-02	37
+38	Nombre37	ApellidoP37	ApellidoM37	user37_656	pass37	1989-04-02	38
+39	Nombre38	ApellidoP38	ApellidoM38	user38_201	pass38	1981-04-02	39
+40	Nombre39	ApellidoP39	ApellidoM39	user39_743	pass39	1992-04-02	40
+41	Nombre40	ApellidoP40	ApellidoM40	user40_950	pass40	1983-04-02	41
+42	Nombre41	ApellidoP41	ApellidoM41	user41_169	pass41	2001-04-02	42
+43	Nombre42	ApellidoP42	ApellidoM42	user42_255	pass42	1992-04-02	43
+44	Nombre43	ApellidoP43	ApellidoM43	user43_411	pass43	2004-04-02	44
+45	Nombre44	ApellidoP44	ApellidoM44	user44_504	pass44	1995-04-02	45
+46	Nombre45	ApellidoP45	ApellidoM45	user45_87	pass45	2001-04-02	46
+47	Nombre46	ApellidoP46	ApellidoM46	user46_799	pass46	1998-04-02	47
+48	Nombre47	ApellidoP47	ApellidoM47	user47_134	pass47	1993-04-02	48
+49	Nombre48	ApellidoP48	ApellidoM48	user48_155	pass48	1971-04-02	49
+50	Nombre49	ApellidoP49	ApellidoM49	user49_565	pass49	1995-04-02	50
+51	Nombre50	ApellidoP50	ApellidoM50	user50_166	pass50	1993-04-02	51
+\.
+
+
+--
+-- TOC entry 3342 (class 0 OID 0)
+-- Dependencies: 215
+-- Name: domicilio_id_seq; Type: SEQUENCE SET; Schema: public; Owner: -
+--
+
+SELECT pg_catalog.setval('public.domicilio_id_seq', 51, true);
+
+
+--
+-- TOC entry 3343 (class 0 OID 0)
+-- Dependencies: 217
+-- Name: persona_id_seq; Type: SEQUENCE SET; Schema: public; Owner: -
+--
+
+SELECT pg_catalog.setval('public.persona_id_seq', 52, true);
+
+
+--
+-- TOC entry 3182 (class 2606 OID 16418)
+-- Name: domicilio domicilio_pkey; Type: CONSTRAINT; Schema: public; Owner: -
+--
+
+ALTER TABLE ONLY public.domicilio
+    ADD CONSTRAINT domicilio_pkey PRIMARY KEY (id);
+
+
+--
+-- TOC entry 3184 (class 2606 OID 16429)
+-- Name: persona persona_nombre_de_usuario_key; Type: CONSTRAINT; Schema: public; Owner: -
+--
+
+ALTER TABLE ONLY public.persona
+    ADD CONSTRAINT persona_nombre_de_usuario_key UNIQUE (nombre_de_usuario);
+
+
+--
+-- TOC entry 3186 (class 2606 OID 16427)
+-- Name: persona persona_pkey; Type: CONSTRAINT; Schema: public; Owner: -
+--
+
+ALTER TABLE ONLY public.persona
+    ADD CONSTRAINT persona_pkey PRIMARY KEY (id);
+
+
+--
+-- TOC entry 3187 (class 2606 OID 16430)
+-- Name: persona fk_persona_domicilio; Type: FK CONSTRAINT; Schema: public; Owner: -
+--
+
+ALTER TABLE ONLY public.persona
+    ADD CONSTRAINT fk_persona_domicilio FOREIGN KEY (domicilio) REFERENCES public.domicilio(id) ON DELETE SET NULL;
+
+
+-- Completed on 2026-04-02 22:34:21
+
+--
+-- PostgreSQL database dump complete
+--
+
+\unrestrict 1eg5qba1jyLLWP2DvAwTpBYdhZ1LScQmW0SJdbcMAgiDOb9JHftQlj1du7zPEUB
+

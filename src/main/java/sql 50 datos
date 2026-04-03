@@ -1,0 +1,31 @@
+DO $$
+DECLARE
+    i INTEGER := 1;
+    v_dom_id INTEGER;
+BEGIN
+    WHILE i <= 50 LOOP
+
+        INSERT INTO domicilio (numero_exterior, numero_interior, colonia, codigo_postal, ciudad)
+        VALUES (
+            (random() * 999)::int,
+            (random() * 100)::int,
+            'Colonia ' || i,
+            68000 + i,
+            CASE WHEN i % 2 = 0 THEN 'Oaxaca de Juárez' ELSE 'Huajuapan de León' END
+        )
+        RETURNING id INTO v_dom_id;
+
+        INSERT INTO Persona (nombre, apellido_paterno, apellido_materno, nombre_de_usuario, contrasenia, fecha_nacimiento, domicilio)
+        VALUES (
+            'Nombre' || i,
+            'ApellidoP' || i,
+            'ApellidoM' || i,
+            'usuario' || i || '_' || (random() * 1000)::int,
+            'contrasenia' || i,
+            (CURRENT_DATE - (interval '1 year' * (18 + (random() * 40)::int))),
+            v_dom_id
+        );
+
+        i := i + 1;
+    END LOOP;
+END $$;

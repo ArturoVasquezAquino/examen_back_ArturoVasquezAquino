@@ -17,6 +17,7 @@ public class Persona {
     private String nombreDeUsuario;
     private String contrasenia;
     private LocalDate fechaNacimiento;
+    private Integer edad;
     private Domicilio domicilio;
 
 

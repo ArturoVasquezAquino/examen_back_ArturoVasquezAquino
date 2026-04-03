@@ -10,6 +10,7 @@ import org.springframework.jdbc.core.JdbcTemplate;
 import org.springframework.jdbc.core.RowMapper;
 import java.sql.PreparedStatement;
 import java.time.LocalDate;
+import java.time.Period;
 import java.util.ArrayList;
 import java.util.List;
 import java.util.Objects;
@@ -99,7 +100,12 @@ public class PersonaRepositoryImp implements PersonaRepository {
                 Persona persona = rowMapper.mapRow(rs, rs.getRow());
                 Domicilio domicilio = rowMapperDom.mapRow(rs, rs.getRow());
                 assert persona != null;
+                LocalDate nacimiento = persona.getFechaNacimiento();
+                LocalDate Hoy = LocalDate.now();
+                Period periodo = Period.between(nacimiento, Hoy);
+                Integer edad = periodo.getYears();
                 persona.setDomicilio(domicilio);
+                persona.setEdad(edad);
                 personas.add(persona);
             }
             return personas;
